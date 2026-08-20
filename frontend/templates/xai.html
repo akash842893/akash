@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XAI Insights | Cloud Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#dae2fd",
+                    "on-tertiary-fixed": "#40000d",
+                    "primary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-container": "#00311f",
+                    "error": "#ffb4ab",
+                    "surface-container": "#171f33",
+                    "on-surface-variant": "#c1c6d7",
+                    "secondary-container": "#00a572",
+                    "surface-container-low": "#131b2e",
+                    "background": "#0b1326",
+                    "primary": "#adc6ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-variant": "#2d3449",
+                    "primary-fixed": "#d8e2ff",
+                    "on-surface": "#dae2fd",
+                    "surface": "#0b1326",
+                    "on-background": "#dae2fd",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-primary": "#005bc1",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "surface-tint": "#adc6ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-bright": "#31394d",
+                    "on-secondary": "#003824",
+                    "secondary": "#4edea3",
+                    "primary-container": "#4b8eff",
+                    "surface-dim": "#0b1326",
+                    "on-primary": "#002e69",
+                    "tertiary": "#ffb2b7",
+                    "on-primary-fixed": "#001a41",
+                    "on-primary-container": "#00285c",
+                    "outline-variant": "#414755",
+                    "surface-container-high": "#222a3d",
+                    "outline": "#8b90a0",
+                    "on-secondary-fixed": "#002113",
+                    "on-tertiary": "#67001b",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#5b0017",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#2d3449",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004493",
+                    "surface-container-lowest": "#060e20",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-container": "#ff516a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "widget-padding": "12px",
+                    "gutter": "16px",
+                    "component-gap-xs": "4px",
+                    "container-padding": "24px",
+                    "component-gap-sm": "8px",
+                    "component-gap-md": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "mono-label": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "data-point": ["20px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "mono-label": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #334155;
+            border-left: 1px solid #334155;
+            border-right: 1px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Side Navigation Bar -->
+<nav class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col z-[60]">
+<div class="px-6 py-8">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Cloud Sentinel</span>
+<p class="text-on-surface-variant font-body-sm mt-1">Enterprise Tier</p>
+</div>
+<div class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-4 py-3 rounded-lg" href="/dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-4 py-3 rounded-lg" href="/monitoring">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Monitoring</span>
+</a>
+<a class="flex items-center gap-component-gap-md bg-secondary-container text-on-secondary-container border-l-4 border-primary px-4 py-3 rounded-lg" href="/ai-insights">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Insights</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-4 py-3 rounded-lg" href="/workflows">
+<span class="material-symbols-outlined">auto_fix</span>
+<span>Self-Healing</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-4 py-3 rounded-lg" href="/sustainability">
+<span class="material-symbols-outlined">eco</span>
+<span>Sustainability</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-4 py-3 rounded-lg" href="/reports-page">
+<span class="material-symbols-outlined">description</span>
+<span>Reports</span>
+</a>
+</div>
+<div class="p-4 border-t border-outline-variant/30 space-y-1">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg" href="/settings">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg" href="/support">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-4 mt-2 border-t border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold border border-outline-variant">
+AD
+</div>
+<div>
+<p class="text-on-surface font-semibold text-body-sm">Akash D</p>
+<p class="text-on-surface-variant text-[10px] uppercase truncate">AI/ML Engineer | Cloud Engineer</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center h-16 px-gutter ml-64 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm pr-72">
+<div class="flex items-center gap-6 flex-1 max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full pl-10 pr-4 py-2 text-body-sm focus:ring-1 focus:ring-primary-container text-on-surface" placeholder="Search predictions, logs, or clusters..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/50 rounded-full p-2 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-variant/50 rounded-full p-2">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="hover:bg-surface-variant/50 rounded-full p-2">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-gutter pt-8 min-h-screen flex flex-col">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex gap-2 text-mono-label text-on-surface-variant mb-2">
+<span>AI INSIGHTS</span>
+<span>/</span>
+<span class="text-primary">PREDICTION-8842-X</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface">Failure Prediction: <span id="xai-node-id" class="text-error">EU-West-02-N-02</span></h1>
+<p class="text-on-surface-variant max-w-xl mt-2">Predicted failure in <span id="xai-time-to-failure" class="text-on-surface font-bold">14.2 minutes</span>. Probability: <span id="xai-probability" class="text-on-surface font-bold">94.0%</span>. Confidence Interval: High.</p>
+</div>
+<div class="flex gap-4">
+<div class="relative inline-block text-left">
+    <button onclick="toggleExportDropdown(event)" class="bg-surface-container-high border border-outline-variant text-on-surface px-6 py-2 rounded-lg flex items-center gap-2 hover:bg-surface-container-highest transition-all">
+        <span class="material-symbols-outlined text-[18px]">share</span>
+        Export Analysis
+    </button>
+    <div id="exportDropdown" class="hidden absolute right-0 mt-2 w-40 glass-card rounded-lg shadow-2xl z-[100] text-sm text-slate-200">
+        <div class="py-1">
+            <button onclick="exportXai('pdf')" class="w-full text-left px-4 py-2 hover:bg-surface-container-highest flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">picture_as_pdf</span> PDF Report
+            </button>
+            <button onclick="exportXai('csv')" class="w-full text-left px-4 py-2 hover:bg-surface-container-highest flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">table_chart</span> CSV Data
+            </button>
+            <button onclick="exportXai('json')" class="w-full text-left px-4 py-2 hover:bg-surface-container-highest flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">code</span> JSON Summary
+            </button>
+        </div>
+    </div>
+</div>
+<button onclick="acknowledgeAlert('PREDICTION-8842-X')" class="bg-primary text-slate-900 px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
+    <span class="material-symbols-outlined text-[18px]">verified</span>
+    Acknowledge Alert
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Root Cause Analysis (SHAP Heatmap) -->
+<div class="col-span-8 glass-card rounded-xl p-widget-padding flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h2 class="font-headline-sm text-headline-sm">Root Cause Analysis</h2>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container-lowest rounded-lg">
+<button id="btnForcePlot" onclick="showXaiTab('force')" class="px-3 py-1 bg-primary text-slate-900 font-semibold text-body-sm rounded">Force Plot</button>
+<button id="btnDecisionTree" onclick="showXaiTab('tree')" class="px-3 py-1 text-on-surface-variant text-body-sm hover:text-on-surface font-semibold rounded">Decision Tree</button>
+</div>
+</div>
+<div class="relative flex-1 bg-surface-container-lowest rounded-lg border border-outline-variant/20 p-8 overflow-hidden min-h-[400px]">
+<!-- Simulated SHAP Force Plot / Heatmap -->
+<div id="forcePlotContainer" class="flex flex-col h-full gap-8">
+<div class="flex items-center gap-4">
+<span class="text-mono-label text-on-surface-variant w-32 shrink-0">BASE VALUE</span>
+<div class="flex-1 h-2 bg-surface-variant rounded-full relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1/3 bg-primary/40"></div>
+</div>
+<span class="text-mono-label text-on-surface w-12 text-right">0.12</span>
+</div>
+<!-- Main Force Plot visualization -->
+<div class="relative flex items-center h-24 gap-1">
+<!-- Negative factors (Blue) -->
+<div class="h-full bg-primary/40 w-12 rounded-l-lg border-r border-background flex items-center justify-center group relative cursor-help">
+<span class="text-mono-label rotate-90 text-[9px] opacity-60">MEM_FREE</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded hidden group-hover:block whitespace-nowrap z-10 text-[10px] border border-outline-variant">
+                                    -0.08 Impact (Low utilization)
+                                </div>
+</div>
+<div class="h-full bg-primary/20 w-8 border-r border-background flex items-center justify-center">
+<span class="text-mono-label rotate-90 text-[8px] opacity-40">NET_IN</span>
+</div>
+<!-- Central Indicator -->
+<div class="h-32 w-1 bg-primary z-10 -mt-4 shadow-[0_0_15px_rgba(173,198,255,0.8)] relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-primary font-bold text-headline-sm">0.942</div>
+</div>
+<!-- Positive factors (Red/Error) -->
+<div class="h-full bg-error/80 w-48 rounded-r-lg flex items-center justify-between px-4 group relative cursor-help">
+<div class="flex flex-col">
+<span class="text-on-error font-bold text-body-sm">CPU_LOAD_1M</span>
+<span class="text-on-error/70 text-[10px] font-mono-label">Value: 98.4%</span>
+</div>
+<span class="text-on-error font-bold">+0.44</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded hidden group-hover:block whitespace-nowrap z-10 text-[10px] border border-outline-variant">
+                                    High critical impact (Sustained peak)
+                                </div>
+</div>
+<div class="h-full bg-error/50 w-32 flex items-center justify-between px-4">
+<span class="text-on-error font-bold text-body-sm">IO_WAIT</span>
+<span class="text-on-error font-bold">+0.28</span>
+</div>
+<div class="h-full bg-tertiary-container w-16 rounded-r-lg border-l border-background flex items-center justify-center">
+<span class="text-mono-label rotate-90 text-[9px]">THREADS</span>
+</div>
+</div>
+<!-- Legend/Footer for plot -->
+<div class="mt-auto grid grid-cols-2 gap-8 border-t border-outline-variant/20 pt-6">
+<div>
+<p class="text-mono-label text-error mb-2 uppercase tracking-tighter">Negative Predictors (Failure Drivers)</p>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">CPU spike (sustained &gt; 95%)</span>
+<span class="text-error font-mono-label">+0.442</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">IO Wait threshold exceeded</span>
+<span class="text-error font-mono-label">+0.281</span>
+</div>
+</div>
+</div>
+<div>
+<p class="text-mono-label text-primary mb-2 uppercase tracking-tighter">Positive Predictors (Stabilizers)</p>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Available memory overhead</span>
+<span class="text-primary font-mono-label">-0.082</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Network ingress consistency</span>
+<span class="text-primary font-mono-label">-0.034</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Decision Tree View -->
+<div id="decisionTreeContainer" class="hidden flex flex-col h-full gap-4 text-xs font-mono">
+    <div class="p-6 bg-slate-900/60 rounded-lg border border-outline-variant/30 overflow-y-auto max-h-[350px]">
+        <p class="text-secondary font-bold mb-2">ROOT NODE: CPU_LOAD_1M (Threshold: 85.0%)</p>
+        <div class="pl-4 border-l-2 border-slate-700 space-y-2 mt-2">
+            <p class="text-error font-semibold">➔ IF CPU_LOAD_1M > 85.0% (Matched: 98.4%)</p>
+            <div class="pl-4 border-l-2 border-rose-950 space-y-2">
+                <p class="text-secondary font-bold">NODE: MEM_FREE (Threshold: 20.0%)</p>
+                <div class="pl-4 border-l-2 border-slate-700 space-y-2">
+                    <p class="text-error font-semibold">➔ IF MEM_FREE &lt; 20.0% (Matched: 11.6%)</p>
+                    <div class="pl-4 border-l-2 border-rose-950">
+                        <p class="text-rose-300 font-bold bg-rose-950/40 p-2 rounded">➔ PREDICTION: HIGH RISK ANOMALY (p = 0.942, Confidence: 98%)</p>
+                    </div>
+                    <p class="text-primary font-semibold">➔ IF MEM_FREE &gt;= 20.0% (Not Matched)</p>
+                </div>
+            </div>
+            <p class="text-primary font-semibold">➔ IF CPU_LOAD_1M &lt;= 85.0% (Not Matched)</p>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+<!-- Self-Healing Action Panel -->
+<div class="col-span-4 glass-card rounded-xl p-widget-padding flex flex-col border-primary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">auto_fix</span>
+</div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm">Remediation Engine</h2>
+</div>
+<div class="bg-secondary/10 border border-secondary/30 p-4 rounded-lg mb-6">
+<p class="text-mono-label text-secondary mb-1">RECOMMENDED ACTION</p>
+<p class="text-headline-sm font-bold text-on-surface">Scale-out Cluster</p>
+<p class="text-body-sm text-on-surface-variant mt-2">Provisioning 3 additional nodes in <span class="text-secondary">us-east-1a</span> will reduce CPU contention by 38% and mitigate failure risk to &lt; 5%.</p>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-start gap-3 p-3 hover:bg-surface-container-high rounded-lg cursor-pointer transition-all border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">restart_alt</span>
+<div>
+<p class="text-body-md font-semibold">Restart Target Service</p>
+<p class="text-body-sm text-on-surface-variant">Expected success: 22%</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 hover:bg-surface-container-high rounded-lg cursor-pointer transition-all border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">database</span>
+<div>
+<p class="text-body-md font-semibold">Purge Cache Buffers</p>
+<p class="text-body-sm text-on-surface-variant">Expected success: 14%</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/20">
+<div class="flex items-center justify-between mb-4">
+<span class="text-body-sm text-on-surface-variant">Automated execution in:</span>
+<span class="text-body-sm font-bold font-mono-label text-primary">02:45s</span>
+</div>
+<button onclick="approveRemediation()" class="w-full bg-secondary text-slate-900 py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Approve Remediation
+                    </button>
+<button onclick="silenceAlert('PREDICTION-8842-X')" class="w-full text-on-surface-variant text-body-sm mt-4 hover:text-error transition-colors">
+                        Override &amp; Silence Alert
+                    </button>
+</div>
+</div>
+<!-- Feature Contribution Log -->
+<div class="col-span-12 glass-card rounded-xl p-widget-padding">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+<h2 class="font-headline-sm text-headline-sm">Feature Contribution Log</h2>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-lowest rounded border border-outline-variant">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="text-body-sm">Filter: Top Impact</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50 border-b border-outline-variant">
+<th class="px-4 py-3 font-mono-label text-on-surface-variant uppercase">Feature Name</th>
+<th class="px-4 py-3 font-mono-label text-on-surface-variant uppercase">Current Value</th>
+<th class="px-4 py-3 font-mono-label text-on-surface-variant uppercase">Baseline (24h)</th>
+<th class="px-4 py-3 font-mono-label text-on-surface-variant uppercase">Deviation</th>
+<th class="px-4 py-3 font-mono-label text-on-surface-variant uppercase text-right">Prediction Weight</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-4 py-4 font-semibold">cpu_system_utilization_peak</td>
+<td class="px-4 py-4 font-mono-label">98.42%</td>
+<td class="px-4 py-4 font-mono-label text-on-surface-variant">42.10%</td>
+<td class="px-4 py-4">
+<span class="text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                        +133.4%
+                                    </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-error w-[88%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-4 py-4 font-semibold">disk_io_wait_ms</td>
+<td class="px-4 py-4 font-mono-label">425.8ms</td>
+<td class="px-4 py-4 font-mono-label text-on-surface-variant">12.4ms</td>
+<td class="px-4 py-4">
+<span class="text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                        +3,322%
+                                    </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-error w-[62%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-4 py-4 font-semibold">active_thread_count_overflow</td>
+<td class="px-4 py-4 font-mono-label">8,402</td>
+<td class="px-4 py-4 font-mono-label text-on-surface-variant">1,200</td>
+<td class="px-4 py-4">
+<span class="text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                        +600.2%
+                                    </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-tertiary w-[45%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-4 py-4 font-semibold">memory_swap_usage</td>
+<td class="px-4 py-4 font-mono-label">2.4%</td>
+<td class="px-4 py-4 font-mono-label text-on-surface-variant">0.1%</td>
+<td class="px-4 py-4">
+<span class="text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                        +2,400%
+                                    </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-tertiary w-[12%]"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-colors">
+<td class="px-4 py-4 font-semibold">ingress_packet_integrity</td>
+<td class="px-4 py-4 font-mono-label">99.99%</td>
+<td class="px-4 py-4 font-mono-label text-on-surface-variant">99.98%</td>
+<td class="px-4 py-4">
+<span class="text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Normal
+                                    </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary w-[4%]"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Model Health Metrics -->
+<div class="col-span-4 glass-card rounded-xl p-widget-padding">
+<p class="text-mono-label text-on-surface-variant mb-4 uppercase">Prediction Confidence</p>
+<div class="flex items-center gap-6">
+<div class="relative w-24 h-24">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.32" stroke-dashoffset="14" stroke-width="8"></circle>
+</svg>
+<div id="xai-confidence-pct" class="absolute inset-0 flex items-center justify-center font-bold text-headline-sm">94%</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-body-sm font-semibold">High Fidelity</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Based on 12M historical training samples for identical cluster topology.</p>
+</div>
+</div>
+</div>
+<div class="col-span-8 glass-card rounded-xl p-widget-padding relative overflow-hidden flex flex-col justify-center">
+
+<div class="relative z-10 grid grid-cols-3 gap-8">
+<div class="text-center border-r border-outline-variant/30">
+<p class="text-mono-label text-on-surface-variant uppercase mb-1">Mean Time to Failure</p>
+<p id="xai-mean-time" class="text-display-lg font-bold text-on-surface">14.2m</p>
+</div>
+<div class="text-center border-r border-outline-variant/30">
+<p class="text-mono-label text-on-surface-variant uppercase mb-1">Model Version</p>
+<p class="text-headline-md font-bold text-on-surface">XAI-Pro v2.4</p>
+</div>
+<div class="text-center">
+<p class="text-mono-label text-on-surface-variant uppercase mb-1">Alert ID</p>
+<p id="xai-alert-id" class="text-headline-md font-bold text-on-surface">#SENT-8842</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto border-t border-outline-variant/30 py-6 px-gutter bg-surface-container-low/30 text-xs text-on-surface-variant flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+        <p class="font-bold text-on-surface">Cloud Sentinel <span class="font-normal text-on-surface-variant">v1.0.0</span></p>
+        <p class="mt-1">Developed by Akash D. &copy; 2026 All Rights Reserved.</p>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="https://github.com/akash842893" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/akash-d-5aa984377" target="_blank" class="hover:text-primary transition-colors">LinkedIn</a>
+        <a href="mailto:akashdsaiml@gmail.com" class="hover:text-primary transition-colors">Support</a>
+        <a href="/privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-primary transition-colors">Terms</a>
+    </div>
+</footer>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed per rules for Details page -->
+<script>
+        // Micro-interactions and real-time feel
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hover effect for SHAP bars
+            const bars = document.querySelectorAll('.group');
+            bars.forEach(bar => {
+                bar.addEventListener('mouseenter', () => {
+                    bar.classList.add('brightness-125');
+                });
+                bar.addEventListener('mouseleave', () => {
+                    bar.classList.remove('brightness-125');
+                });
+            });
+
+            // Simulated countdown for remediation
+            let seconds = 165;
+            const timerElement = document.querySelector('.font-mono-label.text-primary');
+            setInterval(() => {
+                if (seconds > 0 && timerElement) {
+                    seconds--;
+                    const m = Math.floor(seconds / 60);
+                    const s = seconds % 60;
+                    timerElement.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}s`;
+                }
+            }, 1000);
+        });
+    </script>
+
+    <script>
+        async function loadXaiDetails() {
+            try {
+                // Fetch details for sentinel alert
+                const res = await fetch('/api/v1/predict-failure/details/SENT-8842');
+                if (!res.ok) return;
+                const data = await res.json();
+                
+                // Update DOM texts dynamically
+                document.getElementById('xai-node-id').textContent = data.resource_id;
+                document.getElementById('xai-time-to-failure').textContent = `${data.time_to_failure_minutes} minutes`;
+                document.getElementById('xai-probability').textContent = `${data.probability.toFixed(1)}%`;
+                document.getElementById('xai-confidence-pct').textContent = `${data.probability.toFixed(0)}%`;
+                document.getElementById('xai-mean-time').textContent = `${data.time_to_failure_minutes}m`;
+                document.getElementById('xai-alert-id').textContent = data.alert_id;
+
+                // Fetch features from API dynamically
+                const resFeatures = await fetch('/api/v1/predict-failure/features/SENT-8842');
+                const features = resFeatures.ok ? await resFeatures.json() : [];
+                
+                // Update table
+                const tbody = document.getElementById('shap-feature-tbody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = "";
+                features.forEach(f => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-surface-variant/20 transition-colors";
+                    row.innerHTML = `
+                        <td class="px-4 py-4 font-semibold">${f.name}</td>
+                        <td class="px-4 py-4 font-mono-label">${f.val}</td>
+                        <td class="px-4 py-4 font-mono-label text-on-surface-variant">${f.baseline}</td>
+                        <td class="px-4 py-4">
+                            <span class="text-error flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">trending_up</span>
+                                ${f.dev}
+                            </span>
+                        </td>
+                        <td class="px-4 py-4 text-right">
+                            <div class="w-24 h-1.5 bg-surface-variant rounded-full ml-auto overflow-hidden">
+                                <div class="h-full ${f.bar}" style="width: ${f.weight_pct}%"></div>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                console.error("Failed to load XAI details:", err);
+            }
+        }
+        
+        async function approveRemediation() {
+            try {
+                const res = await fetch('/self-heal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        workflow_name: "Restart Container Playbook",
+                        target_resource: "EU-West-02-N-02"
+                    })
+                });
+                const data = await res.json();
+                alert("Remediation Approved! Playbook executed successfully. Container restarted and heap cleared.");
+                window.location.href = "/workflows";
+            } catch (err) {
+                alert("Approval execution failed: " + err);
+            }
+        }
+        
+        function showXaiTab(mode) {
+            const forceContainer = document.getElementById('forcePlotContainer');
+            const treeContainer = document.getElementById('decisionTreeContainer');
+            const btnForce = document.getElementById('btnForcePlot');
+            const btnTree = document.getElementById('btnDecisionTree');
+            
+            if (mode === 'force') {
+                forceContainer.classList.remove('hidden');
+                treeContainer.classList.add('hidden');
+                btnForce.className = "px-3 py-1 bg-primary text-slate-900 font-semibold text-body-sm rounded";
+                btnTree.className = "px-3 py-1 text-on-surface-variant text-body-sm hover:text-on-surface font-semibold rounded";
+            } else {
+                forceContainer.classList.add('hidden');
+                treeContainer.classList.remove('hidden');
+                btnForce.className = "px-3 py-1 text-on-surface-variant text-body-sm hover:text-on-surface font-semibold rounded";
+                btnTree.className = "px-3 py-1 bg-primary text-slate-900 font-semibold text-body-sm rounded";
+            }
+        }
+        
+        function toggleExportDropdown(event) {
+            event.stopPropagation();
+            const el = document.getElementById('exportDropdown');
+            el.classList.toggle('hidden');
+        }
+        
+        function exportXai(format) {
+            window.location.href = `/reports/export?format=${format}`;
+        }
+        
+        async function acknowledgeAlert(alertId) {
+            try {
+                const res = await fetch(`/alerts/${alertId}/acknowledge`, { method: 'POST' });
+                const data = await res.json();
+                alert(`Alert ${alertId} has been acknowledged!`);
+            } catch (err) {
+                alert(`Failed to acknowledge alert: ${err}`);
+            }
+        }
+        
+        document.addEventListener('click', () => {
+            const el = document.getElementById('exportDropdown');
+            if (el) el.classList.add('hidden');
+        });
+
+        loadXaiDetails();
+    </script>
+    
+</body></html>

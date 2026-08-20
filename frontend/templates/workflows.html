@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cloud Sentinel | Self-Healing &amp; Workflow Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#dae2fd",
+                    "on-tertiary-fixed": "#40000d",
+                    "primary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary-container": "#00311f",
+                    "error": "#ffb4ab",
+                    "surface-container": "#171f33",
+                    "on-surface-variant": "#c1c6d7",
+                    "secondary-container": "#00a572",
+                    "surface-container-low": "#131b2e",
+                    "background": "#0b1326",
+                    "primary": "#adc6ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-variant": "#2d3449",
+                    "primary-fixed": "#d8e2ff",
+                    "on-surface": "#dae2fd",
+                    "surface": "#0b1326",
+                    "on-background": "#dae2fd",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-primary": "#005bc1",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "surface-tint": "#adc6ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-bright": "#31394d",
+                    "on-secondary": "#003824",
+                    "secondary": "#4edea3",
+                    "primary-container": "#4b8eff",
+                    "surface-dim": "#0b1326",
+                    "on-primary": "#002e69",
+                    "tertiary": "#ffb2b7",
+                    "on-primary-fixed": "#001a41",
+                    "on-primary-container": "#00285c",
+                    "outline-variant": "#414755",
+                    "surface-container-high": "#222a3d",
+                    "outline": "#8b90a0",
+                    "on-secondary-fixed": "#002113",
+                    "on-tertiary": "#67001b",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#5b0017",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#2d3449",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004493",
+                    "surface-container-lowest": "#060e20",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-container": "#ff516a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "widget-padding": "12px",
+                    "gutter": "16px",
+                    "component-gap-xs": "4px",
+                    "container-padding": "24px",
+                    "component-gap-sm": "8px",
+                    "component-gap-md": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "mono-label": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "data-point": ["20px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "mono-label": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #adc6ff;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131b2e; }
+        ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col z-50">
+<div class="px-6 py-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Cloud Sentinel</h1>
+<p class="font-mono-label text-mono-label opacity-60 uppercase tracking-widest mt-1">Enterprise Tier</p>
+</div>
+<nav class="flex-1 flex flex-col py-4">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-4 py-3 transition-colors duration-200" href="/dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-4 py-3 transition-colors duration-200" href="/monitoring">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-4 py-3 transition-colors duration-200" href="/ai-insights">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md">AI Insights</span>
+</a>
+<a class="flex items-center gap-component-gap-md bg-secondary-container text-on-secondary-container border-l-4 border-primary px-4 py-3 relative" href="/workflows">
+<span class="material-symbols-outlined">auto_fix</span>
+<span class="font-body-md">Self-Healing</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-4 py-3 transition-colors duration-200" href="/sustainability">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-body-md">Sustainability</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 transition-colors duration-200" href="/reports-page">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 py-4">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 transition-colors" href="/settings">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 transition-colors" href="/support">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Support</span>
+</a>
+<div class="px-4 py-4 flex items-center gap-3 border-t border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold border border-outline-variant">
+AD
+</div>
+<div class="overflow-hidden">
+<p class="font-body-sm font-bold truncate">Akash D</p>
+<p class="text-[10px] opacity-50 uppercase truncate">AI/ML Engineer | Cloud Engineer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 z-40 w-full bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex justify-between items-center px-gutter">
+<div class="flex items-center gap-6">
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-10 pr-4 py-2 text-body-sm focus:ring-1 focus:ring-primary transition-all" placeholder="Search playbooks..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined hover:bg-surface-variant/50 p-2 rounded-full transition-colors relative">
+                    notifications
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="material-symbols-outlined hover:bg-surface-variant/50 p-2 rounded-full transition-colors">history</button>
+<button class="material-symbols-outlined hover:bg-surface-variant/50 p-2 rounded-full transition-colors">help</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="p-8 space-y-8 max-w-[1600px]">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Self-Healing &amp; Automation</h2>
+<p class="text-on-surface-variant mt-1">Intelligent remediation playbooks and autonomous system recovery.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-body-sm font-bold flex items-center gap-2 hover:bg-surface-variant/30 transition-all">
+<span class="material-symbols-outlined text-sm">file_download</span> Export History
+                    </button>
+<button class="px-6 py-2 rounded-lg bg-primary text-on-primary font-bold text-body-sm flex items-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span> New Playbook
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Playbooks List -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm">Active Playbooks</h3>
+<span class="font-mono-label px-2 py-1 bg-surface-container-highest rounded text-primary" id="playbooks-total-count">03 Total</span>
+</div>
+<div class="space-y-3" id="playbooks-container">
+<!-- Playbook Item -->
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant/50 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="p-2 bg-secondary/10 rounded-lg group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">restart_alt</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-mono-label text-secondary text-[10px]">AUTO</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">Auto-restart Ghost Instances</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Restarts EC2 nodes when health checks fail 3x consecutively.</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="font-mono-label text-outline uppercase">Last run: 2h ago</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Playbook Item -->
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant/50 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">memory</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-mono-label text-outline text-[10px]">DORMANT</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">Memory Leak Patch</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Triggers container recycling if Heap &gt; 92% for 10 min.</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="font-mono-label text-outline uppercase">Last run: 5d ago</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Playbook Item -->
+<div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant/50 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-mono-label text-secondary text-[10px]">MONITORING</span>
+</div>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">SSL Certificate Renewal</h4>
+<p class="text-body-sm text-on-surface-variant mt-1">Auto-rotates expiring certificates across IAM roles.</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="font-mono-label text-outline uppercase">Last run: N/A</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle/Right Column: Visual Builder & Stats -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Workflow Builder Summary -->
+<div class="glass-card rounded-xl p-8 relative overflow-hidden">
+<!-- Abstract Background Texture -->
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+
+</div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-8">
+<div>
+<span class="font-mono-label text-primary uppercase mb-2 block">Live Workflow Strategy</span>
+<h3 class="font-headline-md text-headline-md">Predictive Auto-Scaling &amp; Recovery</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-mono-label text-outline uppercase">Trigger Precision</p>
+<p class="font-data-point text-data-point text-secondary">99.8%</p>
+</div>
+<button class="p-3 bg-surface-container-highest rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+<!-- Visual Nodes Layout -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 relative">
+<!-- Connection Lines (Desktop Only) -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full -translate-y-1/2 h-0.5 border-t-2 border-dashed border-outline-variant/30 -z-0"></div>
+<!-- Trigger Node -->
+<div class="flex-1 w-full md:w-auto relative z-10">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-error/10 rounded-full flex items-center justify-center mb-4 text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<p class="font-mono-label text-outline uppercase mb-1">Trigger</p>
+<p class="font-body-md font-bold">CPU Usage &gt; 90%</p>
+<p class="text-body-sm text-on-surface-variant mt-1">Duration: 5 Minutes</p>
+</div>
+</div>
+<div class="relative z-10 rotate-90 md:rotate-0">
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<!-- Condition Node -->
+<div class="flex-1 w-full md:w-auto relative z-10">
+<div class="bg-surface-container-lowest border border-primary/40 p-6 rounded-2xl flex flex-col items-center text-center shadow-lg shadow-primary/10">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<p class="font-mono-label text-outline uppercase mb-1">Condition (XAI)</p>
+<p class="font-body-md font-bold">Predictive Check</p>
+<p class="text-body-sm text-on-surface-variant mt-1">Confidence Score &gt; 0.85</p>
+</div>
+</div>
+<div class="relative z-10 rotate-90 md:rotate-0">
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<!-- Action Node -->
+<div class="flex-1 w-full md:w-auto relative z-10">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<p class="font-mono-label text-outline uppercase mb-1">Action</p>
+<p class="font-body-md font-bold">Rolling Restart</p>
+<p class="text-body-sm text-on-surface-variant mt-1">Notification: Slack #ops</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- History Table -->
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Remediation History</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary/10 text-secondary font-mono-label text-[10px]" id="workflows-success-rate">SUCCESS: 92%</span>
+<span class="px-3 py-1 rounded-full bg-error/10 text-error font-mono-label text-[10px]" id="workflows-failure-rate">FAILED: 8%</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="p-4 font-mono-label text-outline uppercase">Event Type</th>
+<th class="p-4 font-mono-label text-outline uppercase">Status</th>
+<th class="p-4 font-mono-label text-outline uppercase">Time Saved</th>
+<th class="p-4 font-mono-label text-outline uppercase">XAI Confidence</th>
+<th class="p-4 font-mono-label text-outline uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="remediation-history-tbody" class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+<div>
+<p class="font-body-md font-bold">Ghost Node Restart</p>
+<p class="text-body-sm text-on-surface-variant">Cluster-US-East-1</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-secondary-container/20 text-secondary text-[11px] font-bold rounded uppercase tracking-wider">Resolved</span>
+</td>
+<td class="p-4">
+<p class="font-body-md">45 Minutes</p>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 98%"></div>
+</div>
+<span class="font-mono-label">98%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary">visibility</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg">cached</span>
+<div>
+<p class="font-body-md font-bold">Mem Leak Recycling</p>
+<p class="text-body-sm text-on-surface-variant">Gateway-Proxy-04</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-secondary-container/20 text-secondary text-[11px] font-bold rounded uppercase tracking-wider">Resolved</span>
+</td>
+<td class="p-4">
+<p class="font-body-md">1.2 Hours</p>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 87%"></div>
+</div>
+<span class="font-mono-label">87%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary">visibility</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-lg">error</span>
+<div>
+<p class="font-body-md font-bold">Disk Expansion</p>
+<p class="text-body-sm text-on-surface-variant">Database-Prod-Replica</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-error/20 text-error text-[11px] font-bold rounded uppercase tracking-wider">Escalated</span>
+</td>
+<td class="p-4">
+<p class="font-body-md">0 Minutes</p>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 w-16 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 42%"></div>
+</div>
+<span class="font-mono-label">42%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary">visibility</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Insights Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card rounded-xl p-6 border-l-4 border-secondary flex items-start gap-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-mono-label text-outline uppercase">MTTR Reduction</p>
+<p class="font-display-lg text-secondary" id="workflows-mttr-reduction">-42%</p>
+<p class="text-body-sm text-on-surface-variant">Since deploying autonomous restarts.</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 border-l-4 border-primary flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-mono-label text-outline uppercase">Automated Actions</p>
+<p class="font-display-lg text-primary" id="workflows-automated-actions">1,248</p>
+<p class="text-body-sm text-on-surface-variant">Successful heals in the last 30 days.</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 border-l-4 border-tertiary flex items-start gap-4">
+<div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<div>
+<p class="font-mono-label text-outline uppercase">Engineer Hours Saved</p>
+<p class="font-display-lg text-tertiary" id="workflows-hours-saved">14.2k</p>
+<p class="text-body-sm text-on-surface-variant">Calculated against manual NOC intervention.</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto border-t border-outline-variant/30 py-6 px-gutter bg-surface-container-low/30 text-xs text-on-surface-variant flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+        <p class="font-bold text-on-surface">Cloud Sentinel <span class="font-normal text-on-surface-variant">v1.0.0</span></p>
+        <p class="mt-1">Developed by Akash D. &copy; 2026 All Rights Reserved.</p>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="https://github.com/akash842893" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/akash-d-5aa984377" target="_blank" class="hover:text-primary transition-colors">LinkedIn</a>
+        <a href="mailto:akashdsaiml@gmail.com" class="hover:text-primary transition-colors">Support</a>
+        <a href="/privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-primary transition-colors">Terms</a>
+    </div>
+</footer>
+<!-- FAB for Contextual Action -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform group z-50">
+<span class="material-symbols-outlined text-3xl">electric_bolt</span>
+<span class="absolute right-16 bg-surface-container-high px-3 py-1 rounded text-body-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-outline-variant">Quick Fix Suggestion</span>
+</button>
+</main>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                console.log('Viewing remediation details...');
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+
+    <script>
+        async function fetchHistory() {
+            try {
+                const res = await fetch('/api/v1/self-heal/history');
+                const history = await res.json();
+                const tbody = document.getElementById('remediation-history-tbody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = "";
+                
+                history.forEach(log => {
+                    const statusClass = log.status === "Success" ? 
+                        "bg-secondary-container/20 text-secondary" : "bg-error-container/20 text-error";
+                        
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-surface-variant/20 transition-colors";
+                    row.innerHTML = `
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-tertiary">memory</span>
+                                <div>
+                                    <p class="font-semibold text-on-surface">${log.event_type}</p>
+                                    <p class="text-body-sm text-on-surface-variant font-mono-label">${log.target}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full ${statusClass} text-body-sm font-semibold uppercase tracking-wider">${log.status}</span>
+                        </td>
+                        <td class="px-6 py-4 font-mono-label">${log.time_saved}</td>
+                        <td class="px-6 py-4 font-mono-label text-primary">${log.confidence}</td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="material-symbols-outlined text-outline hover:text-on-surface" onclick="alert('${log.action}')">visibility</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                console.error("Failed to load remediation logs:", err);
+            }
+        }
+
+        async function fetchSummary() {
+            try {
+                const res = await fetch('/api/v1/self-heal/summary');
+                if (!res.ok) return;
+                const data = await res.json();
+                
+                document.getElementById('workflows-success-rate').textContent = `SUCCESS: ${data.success_pct}%`;
+                document.getElementById('workflows-failure-rate').textContent = `FAILED: ${data.failed_pct}%`;
+                document.getElementById('workflows-mttr-reduction').textContent = `-${data.mttr_reduction.toFixed(1)}%`;
+                document.getElementById('workflows-automated-actions').textContent = data.total_runs.toLocaleString();
+                document.getElementById('workflows-hours-saved').textContent = `${data.hours_saved}h`;
+            } catch (err) {
+                console.error("Failed to load workflows summary:", err);
+            }
+        }
+
+        async function fetchPlaybooks() {
+            try {
+                const res = await fetch('/api/v1/self-heal/playbooks');
+                if (!res.ok) return;
+                const playbooks = await res.json();
+                
+                document.getElementById('playbooks-total-count').textContent = `${playbooks.length.toString().padStart(2, '0')} Total`;
+                
+                const container = document.getElementById('playbooks-container');
+                if (!container) return;
+                
+                container.innerHTML = playbooks.map(p => {
+                    const icon = p.name.includes("Restart") ? "restart_alt" : (p.name.includes("Clear") ? "memory" : "security");
+                    const iconColor = p.name.includes("Restart") ? "text-secondary" : (p.name.includes("Clear") ? "text-tertiary" : "text-primary");
+                    const badgeColor = p.status === "Active" ? "text-secondary" : "text-outline";
+                    
+                    return `
+                        <div class="p-4 rounded-lg bg-surface-container-high border border-outline-variant/50 hover:border-primary/50 transition-all cursor-pointer group" onclick="alert('Running playbook: ${p.name}')">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="p-2 bg-slate-900/40 rounded-lg">
+                                    <span class="material-symbols-outlined ${iconColor}" style="font-variation-settings: 'FILL' 1;">${icon}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                                    <span class="font-mono-label ${badgeColor} text-[10px]">${p.status.toUpperCase()}</span>
+                                </div>
+                            </div>
+                            <h4 class="font-body-md font-bold text-on-surface">${p.name}</h4>
+                            <p class="text-body-sm text-on-surface-variant mt-1">Triggers: ${p.triggers.join(', ')}</p>
+                            <div class="mt-4 flex items-center justify-between">
+                                <span class="font-mono-label text-outline uppercase">Last run: ${p.last_run}</span>
+                                <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error("Failed to load active playbooks:", err);
+            }
+        }
+        
+        // Load on start
+        fetchHistory();
+        fetchSummary();
+        fetchPlaybooks();
+        setInterval(() => {
+            fetchHistory();
+            fetchSummary();
+            fetchPlaybooks();
+        }, 5000);
+    </script>
+    
+</body></html>

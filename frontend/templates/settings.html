@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Sentinel | System Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#0b1326",
+              surface: "#1e293b",
+              primary: "#adc6ff",
+              "on-surface": "#dae2fd",
+              "on-surface-variant": "#94a3b8",
+              outline: "#414755",
+              "outline-variant": "#334155",
+              secondary: "#adc6ff",
+              "surface-container-low": "#0f172a",
+              "surface-container-high": "#1e293b",
+              "surface-container-highest": "#334155"
+            },
+            spacing: {
+              gutter: "24px",
+              "container-padding": "24px",
+              "component-gap-md": "16px"
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex bg-background text-on-surface">
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 h-screen fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/30 flex flex-col z-50">
+        <div class="h-16 flex items-center px-6 gap-3 border-b border-outline-variant/30">
+            <span class="material-symbols-outlined text-primary text-2xl">shield</span>
+            <span class="font-bold text-md text-on-surface tracking-wide">Cloud Sentinel</span>
+        </div>
+        <nav class="flex-1 flex flex-col py-4">
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/monitoring">
+                <span class="material-symbols-outlined">monitoring</span>
+                <span class="font-body-md">Monitoring</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/ai-insights">
+                <span class="material-symbols-outlined">psychology</span>
+                <span class="font-body-md">AI Insights</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/workflows">
+                <span class="material-symbols-outlined">auto_fix</span>
+                <span class="font-body-md">Self-Healing</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/sustainability">
+                <span class="material-symbols-outlined">eco</span>
+                <span class="font-body-md">Sustainability</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/support">
+                <span class="material-symbols-outlined">help</span>
+                <span class="font-body-md">Support</span>
+            </a>
+            <a class="flex items-center gap-component-gap-md bg-secondary-container text-on-secondary-container border-l-4 border-primary px-4 py-3" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-body-md">Settings</span>
+            </a>
+            <div class="px-4 py-4 flex items-center gap-3 border-t border-outline-variant/30 mt-auto">
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold border border-outline-variant">
+                    AD
+                </div>
+                <div class="overflow-hidden">
+                    <p class="font-body-sm font-bold truncate">Akash D</p>
+                    <p class="text-[10px] opacity-50 uppercase truncate">AI/ML Engineer | Cloud Engineer</p>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header class="h-16 border-b border-outline-variant/30 flex items-center justify-between px-gutter bg-surface/70 backdrop-blur-xl">
+            <h1 class="text-lg font-bold text-on-surface">Console Configurations</h1>
+            <div class="flex items-center gap-3">
+                <button onclick="window.location.href='/logout'" class="text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">logout</span> Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="p-gutter space-y-gutter flex-1">
+            <!-- Toast notification container -->
+            <div id="toast" class="hidden fixed top-6 right-6 z-[100] px-4 py-3 rounded-lg shadow-xl text-sm font-semibold flex items-center gap-2 transition-all duration-300"></div>
+
+            <form id="settingsForm" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                <!-- General Settings Card -->
+                <div class="glass-card p-6 rounded-xl space-y-4">
+                    <h2 class="text-md font-bold text-on-surface border-b border-outline-variant/30 pb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">dns</span> General & Storage Settings
+                    </h2>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">Theme Mode</label>
+                            <select id="themeSelect" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary">
+                                <option value="dark">Console Dark (Default)</option>
+                                <option value="light">NOC Light</option>
+                                <option value="synthwave">Cyberpunk</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">Data Retention Period (Days)</label>
+                            <input type="number" id="retentionInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" min="1" max="365">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Configuration Card -->
+                <div class="glass-card p-6 rounded-xl space-y-4">
+                    <h2 class="text-md font-bold text-on-surface border-b border-outline-variant/30 pb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">monitoring</span> Telemetry & Alerts Thresholds
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-sm font-semibold">Enable Auto-Refresh</span>
+                                <span class="text-xs text-on-surface-variant">Periodically poll cluster data</span>
+                            </div>
+                            <input type="checkbox" id="refreshCheckbox" class="w-5 h-5 accent-primary cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">Auto-Refresh Interval (Seconds)</label>
+                            <input type="number" id="refreshIntervalInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" min="1" max="60">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">CPU Load Warning (%)</label>
+                                <input type="number" id="cpuThresholdInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" min="1" max="100">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">JVM Heap Growth (%)</label>
+                                <input type="number" id="memoryThresholdInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" min="1" max="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI / Machine Learning Engine Settings -->
+                <div class="glass-card p-6 rounded-xl space-y-4">
+                    <h2 class="text-md font-bold text-on-surface border-b border-outline-variant/30 pb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">psychology</span> AI Predictor Configuration
+                    </h2>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">Trigger Failure Probability (%)</label>
+                            <input type="number" id="predictionThresholdInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" min="10" max="100">
+                            <span class="text-[10px] text-on-surface-variant mt-1 block">Confidence ratio before triggering self-healing actions.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Integration Settings -->
+                <div class="glass-card p-6 rounded-xl space-y-4">
+                    <h2 class="text-md font-bold text-on-surface border-b border-outline-variant/30 pb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">notifications</span> Dispatcher Integrations
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-sm font-semibold">SMTP Email Alerts</span>
+                                <span class="text-xs text-on-surface-variant">Send email status notifications</span>
+                            </div>
+                            <input type="checkbox" id="emailCheckbox" class="w-5 h-5 accent-primary cursor-pointer">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-sm font-semibold">Slack Webhook Alerts</span>
+                                <span class="text-xs text-on-surface-variant">Push notifications to NOC Slack channel</span>
+                            </div>
+                            <input type="checkbox" id="slackCheckbox" class="w-5 h-5 accent-primary cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-on-surface-variant font-mono uppercase mb-1">Slack Target Webhook URL</label>
+                            <input type="url" id="slackWebhookInput" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-primary" placeholder="https://hooks.slack.com/services/...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="col-span-1 md:col-span-2 flex justify-end gap-4 border-t border-outline-variant/30 pt-4">
+                    <button type="button" onclick="loadSettings()" class="bg-surface-container-high border border-outline-variant text-on-surface font-semibold px-6 py-2.5 rounded-lg hover:bg-surface-container-highest transition-colors">Discard</button>
+                    <button type="submit" class="bg-primary text-slate-900 font-bold px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity">Save Configurations</button>
+                </div>
+            </form>
+        </div>
+
+        <footer class="mt-auto border-t border-outline-variant/30 py-6 px-gutter bg-surface-container-low/30 text-xs text-on-surface-variant flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-bold text-on-surface">Cloud Sentinel <span class="font-normal text-on-surface-variant">v1.0.0</span></p>
+                <p class="mt-1">Developed by Akash D. &copy; 2026 All Rights Reserved.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/akash842893" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/akash-d-5aa984377" target="_blank" class="hover:text-primary transition-colors">LinkedIn</a>
+                <a href="mailto:akashdsaiml@gmail.com" class="hover:text-primary transition-colors">Support</a>
+                <a href="/privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
+                <a href="/terms" class="hover:text-primary transition-colors">Terms</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const toastEl = document.getElementById('toast');
+
+        function showToast(message, isError = false) {
+            toastEl.textContent = message;
+            toastEl.className = `fixed top-6 right-6 z-[100] px-4 py-3 rounded-lg shadow-xl text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${
+                isError ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+            }`;
+            toastEl.classList.remove('hidden');
+            setTimeout(() => {
+                toastEl.classList.add('hidden');
+            }, 3000);
+        }
+
+        async function loadSettings() {
+            try {
+                const res = await fetch('/api/v1/settings');
+                if (!res.ok) throw new Error('Failed to load settings data');
+                const data = await res.json();
+                
+                // Unpack variables from category lists
+                const allSettings = {};
+                Object.keys(data).forEach(cat => {
+                    data[cat].forEach(item => {
+                        allSettings[item.key] = item.value;
+                    });
+                });
+
+                // Populate form fields
+                document.getElementById('themeSelect').value = allSettings['theme'] || 'dark';
+                document.getElementById('retentionInput').value = allSettings['data_retention_days'] || '30';
+                document.getElementById('refreshCheckbox').checked = allSettings['auto_refresh'] === 'true';
+                document.getElementById('refreshIntervalInput').value = allSettings['refresh_interval_seconds'] || '5';
+                document.getElementById('cpuThresholdInput').value = allSettings['cpu_threshold'] || '75.0';
+                document.getElementById('memoryThresholdInput').value = allSettings['memory_threshold'] || '80.0';
+                document.getElementById('predictionThresholdInput').value = allSettings['prediction_threshold'] || '85.0';
+                document.getElementById('emailCheckbox').checked = allSettings['enable_email_alerts'] === 'true';
+                document.getElementById('slackCheckbox').checked = allSettings['enable_slack_alerts'] === 'true';
+                document.getElementById('slackWebhookInput').value = allSettings['slack_webhook_url'] || '';
+            } catch (err) {
+                showToast(err.message, true);
+            }
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                settings: {
+                    theme: document.getElementById('themeSelect').value,
+                    data_retention_days: document.getElementById('retentionInput').value,
+                    auto_refresh: document.getElementById('refreshCheckbox').checked ? "true" : "false",
+                    refresh_interval_seconds: document.getElementById('refreshIntervalInput').value,
+                    cpu_threshold: document.getElementById('cpuThresholdInput').value,
+                    memory_threshold: document.getElementById('memoryThresholdInput').value,
+                    prediction_threshold: document.getElementById('predictionThresholdInput').value,
+                    enable_email_alerts: document.getElementById('emailCheckbox').checked ? "true" : "false",
+                    enable_slack_alerts: document.getElementById('slackCheckbox').checked ? "true" : "false",
+                    slack_webhook_url: document.getElementById('slackWebhookInput').value
+                }
+            };
+
+            try {
+                const res = await fetch('/api/v1/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (res.ok) {
+                    showToast(result.message || 'System settings updated.');
+                } else {
+                    showToast(result.detail || 'Authorization failed.', true);
+                }
+            } catch (err) {
+                showToast('Failed to save settings variables.', true);
+            }
+        });
+
+        // Initialize form details
+        document.addEventListener('DOMContentLoaded', loadSettings);
+    </script>
+</body>
+</html>

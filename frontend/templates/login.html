@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Sentinel | Authentication Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b1326;
+            background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #4b8eff 0%, #005bc1 100%);
+        }
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #005bc1 0%, #003a8c 100%);
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-2xl p-8 relative overflow-hidden">
+        <!-- Abstract Top Glow -->
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col items-center mb-8">
+            <span class="material-symbols-outlined text-[48px] text-primary mb-2">shield_lock</span>
+            <h1 class="text-2xl font-bold text-slate-100 tracking-tight">Cloud Sentinel</h1>
+            <p class="text-sm text-slate-400 mt-1 uppercase tracking-widest font-mono text-[10px]">AIOps Optimization Gateway</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div class="space-y-1">
+                <label for="username" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">Username</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">person</span>
+                    <input type="text" id="username" name="username" required
+                           class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-primary transition-all placeholder-slate-600"
+                           placeholder="Enter SRE username...">
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">Password</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">key</span>
+                    <input type="password" id="password" name="password" required
+                           class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-primary transition-all placeholder-slate-600"
+                           placeholder="••••••••">
+                </div>
+            </div>
+
+            <div id="errorMessage" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">error</span>
+                <span id="errorText">Invalid credential set.</span>
+            </div>
+
+            <button type="submit" class="w-full gradient-btn text-white rounded-lg py-2.5 font-semibold text-sm shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                <span>Authenticate Session</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+        </form>
+
+        <div class="mt-8 border-t border-slate-700/50 pt-6 flex justify-between text-[11px] text-slate-400 font-mono">
+            <div>Role: admin / admin123</div>
+            <div>Role: viewer / viewer123</div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+
+            errorDiv.classList.add('hidden');
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ username, password })
+                });
+
+                if (res.ok) {
+                    window.location.href = '/dashboard';
+                } else {
+                    const data = await res.json();
+                    errorText.textContent = data.detail || "Authentication failed.";
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorText.textContent = "Network error occurred.";
+                errorDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

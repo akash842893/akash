@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cloud Sentinel | Sustainability &amp; Carbon Optimization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .carbon-gradient {
+            background: linear-gradient(135deg, #00a572 0%, #4edea3 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#40000d",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-secondary-container": "#00311f",
+                        "error": "#ffb4ab",
+                        "surface-container": "#171f33",
+                        "on-surface-variant": "#c1c6d7",
+                        "secondary-container": "#00a572",
+                        "surface-container-low": "#131b2e",
+                        "background": "#0b1326",
+                        "primary": "#adc6ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-variant": "#2d3449",
+                        "primary-fixed": "#d8e2ff",
+                        "on-surface": "#dae2fd",
+                        "surface": "#0b1326",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#6ffbbe",
+                        "inverse-primary": "#005bc1",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "surface-tint": "#adc6ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-bright": "#31394d",
+                        "on-secondary": "#003824",
+                        "secondary": "#4edea3",
+                        "primary-container": "#4b8eff",
+                        "surface-dim": "#0b1326",
+                        "on-primary": "#002e69",
+                        "tertiary": "#ffb2b7",
+                        "on-primary-fixed": "#001a41",
+                        "on-primary-container": "#00285c",
+                        "outline-variant": "#414755",
+                        "surface-container-high": "#222a3d",
+                        "outline": "#8b90a0",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary": "#67001b",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#5b0017",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#2d3449",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004493",
+                        "surface-container-lowest": "#060e20",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-container": "#ff516a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "widget-padding": "12px",
+                        "gutter": "16px",
+                        "component-gap-xs": "4px",
+                        "container-padding": "24px",
+                        "component-gap-sm": "8px",
+                        "component-gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "mono-label": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "data-point": ["20px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "mono-label": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col z-50">
+<div class="p-gutter h-16 flex items-center">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Cloud Sentinel</span>
+</div>
+<nav class="flex-1 mt-component-gap-md overflow-y-auto">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/monitoring">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-md">Monitoring</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/ai-insights">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md">AI Insights</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/reports-page">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-highest transition-colors duration-200" href="/workflows">
+<span class="material-symbols-outlined">auto_fix</span>
+<span class="font-body-md">Self-Healing</span>
+</a>
+<!-- Active Navigation Item -->
+<a class="flex items-center gap-component-gap-md bg-secondary-container text-on-secondary-container border-l-4 border-primary px-4 py-3 Active: opacity-90 transition-all" href="/sustainability">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-body-md">Sustainability</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 p-4 space-y-1">
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg hover:bg-surface-container-highest transition-all" href="/settings">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-component-gap-md text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg hover:bg-surface-container-highest transition-all" href="/support">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Support</span>
+</a>
+<div class="flex items-center gap-3 mt-4 px-4 py-3 bg-surface-variant/30 rounded-lg border-t border-outline-variant/30">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold border border-outline-variant">
+AD
+</div>
+<div>
+<p class="font-body-sm font-bold">Akash D</p>
+<p class="font-mono-label text-[9px] text-primary">AI/ML Engineer | Cloud Engineer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 w-full h-16 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center px-gutter shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-lowest border-outline-variant rounded-full pl-10 pr-4 py-2 text-body-sm focus:ring-1 focus:ring-primary-container" placeholder="Search carbon footprint by service..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-component-gap-md">
+<button class="hover:bg-surface-variant/50 rounded-full p-2 relative group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-variant/50 rounded-full p-2">
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+</button>
+<button class="hover:bg-surface-variant/50 rounded-full p-2">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<button class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full border border-primary/20 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="font-body-sm font-bold">Export Report</span>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-container-padding space-y-gutter bg-grid-pattern min-h-[calc(100vh-64px)]">
+<!-- Hero Stats Row -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Carbon Score Card -->
+<div class="col-span-12 md:col-span-4 glass-panel p-widget-padding rounded-xl flex flex-col justify-between overflow-hidden relative group">
+<div class="absolute -right-4 -top-4 w-32 h-32 carbon-gradient opacity-10 blur-3xl group-hover:opacity-20 transition-opacity"></div>
+<div>
+<p class="font-mono-label text-on-surface-variant uppercase tracking-widest">Sustainability Health</p>
+<h2 class="font-headline-sm mt-1">Carbon Score</h2>
+</div>
+<div class="flex items-baseline gap-4 mt-4">
+<span id="carbon-score-grade" class="text-[80px] font-black text-secondary leading-none">A+</span>
+<div class="space-y-1">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+<span id="carbon-score-improvement" class="font-mono-label">12% Improvement</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Ranked Top 5% in Sector</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30">
+<div class="flex justify-between font-mono-label mb-2">
+<span>Efficiency Score</span>
+<span id="carbon-score">84%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div id="carbon-score-bar" class="h-full bg-secondary w-[84%]"></div>
+</div>
+</div>
+</div>
+<!-- Total CO2 Saved -->
+<div class="col-span-12 md:col-span-4 glass-panel p-widget-padding rounded-xl flex flex-col justify-between">
+<div>
+<p class="font-mono-label text-on-surface-variant uppercase tracking-widest">Environmental Impact</p>
+<h2 class="font-headline-sm mt-1">Total CO2 Saved</h2>
+</div>
+<div class="mt-2">
+<div class="flex items-baseline gap-2" id="co2-saved">
+<span class="text-display-lg font-data-point text-on-surface">1,248.4</span>
+<span class="font-headline-sm text-on-surface-variant">Metric Tons</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-1">Equivalent to <span id="co2-saved-trees">20,642</span> tree seedlings grown for 10 years</p>
+</div>
+<div class="mt-4 h-16 w-full">
+<!-- Sparkline Placeholder Replacement -->
+<div class="flex items-end gap-[2px] h-full">
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary/40 hover:bg-secondary/60 transition-all h-[95%] rounded-t-sm border-t-2 border-secondary"></div>
+</div>
+</div>
+</div>
+<!-- Live Intensity -->
+<div class="col-span-12 md:col-span-4 glass-panel p-widget-padding rounded-xl">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-mono-label text-on-surface-variant uppercase tracking-widest">Live Consumption</p>
+<h2 class="font-headline-sm mt-1">Grid Intensity</h2>
+<p id="grid-intensity" class="text-3xl font-bold mt-2">342 <span class="text-sm font-normal">g/kWh</span></p>
+</div>
+<span class="bg-error/10 text-error px-2 py-1 rounded font-mono-label">High Peak</span>
+</div>
+<div class="mt-6 space-y-4">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-surface-container-highest rounded-lg">
+<span class="material-symbols-outlined text-tertiary">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-body-sm text-on-surface">Renewable Mix</span>
+<span class="font-mono-label text-tertiary">42%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[42%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-3 bg-surface-container-highest rounded-lg">
+<span class="material-symbols-outlined text-primary">cloud</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-body-sm text-on-surface">PUE Optimization</span>
+<span class="font-mono-label text-primary">1.12</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Map & Recommendations Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Map Section -->
+<div class="col-span-12 lg:col-span-8 glass-panel rounded-xl overflow-hidden min-h-[480px] flex flex-col">
+<div class="p-widget-padding border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-headline-sm">Green Region Recommendations</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-variant/50 border border-outline-variant rounded font-mono-label hover:bg-surface-variant transition-all">24H Trend</button>
+<button class="px-3 py-1 bg-secondary/10 border border-secondary/30 text-secondary rounded font-mono-label hover:bg-secondary/20 transition-all">Live Map</button>
+</div>
+</div>
+<div class="flex-1 relative bg-[#060e20] overflow-hidden group">
+<!-- Abstract Map Representation -->
+<div class="absolute inset-0 opacity-20 pointer-events-none bg-no-repeat bg-center bg-contain" data-alt="A stylized, technical map of the global world map in deep navy blue tones with glowing green pulse points indicating low-carbon data centers. The map features a faint grid overlay, digital data streams moving between continents, and clean typographic labels for regions like 'US-West', 'EU-North', and 'Asia-East'. The overall lighting is dark and cinematic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCluK9wuGk-ZvNTRBoFqxDWXw4JPz2Y7FenA7bgbZr9gYZBql__waVOewIEiko9Xw3mtaqv7y_LWuRbWMvHwLBH4dOPwLnA86bJb2JMHEvP1fk7VVPJqsJ_eO6UQSNsFCKwGUgX9NUffKTINzAS9pScG2_6bPGMofs9W8ZaBjQhkDK-kupFLB8pY-IpWiEbCSQezwmKryuu4uZkoD2heame5eCVBPShkZfg1KjwXEdpULWXtC_Fx79')"></div>
+<!-- Pulse Point 1 (Active) -->
+<div class="absolute top-[35%] left-[18%] group-hover:scale-110 transition-transform duration-500">
+<div class="relative flex items-center justify-center">
+<span class="absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75 animate-ping"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</div>
+<div class="absolute top-6 -left-12 w-40 glass-panel p-2 rounded-lg border-secondary/50 shadow-lg shadow-secondary/5">
+<p class="font-mono-label text-[9px] text-secondary">US-West (Oregon)</p>
+<p class="font-body-sm font-bold">124 gCO2/kWh</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="status-dot bg-secondary"></span>
+<span class="text-[10px] text-on-surface-variant uppercase">Hydroelectric active</span>
+</div>
+</div>
+</div>
+<!-- Pulse Point 2 -->
+<div class="absolute top-[28%] left-[45%] opacity-60">
+<div class="relative flex items-center justify-center">
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<div class="absolute top-6 -left-12 w-40 glass-panel p-2 rounded-lg border-outline-variant/50">
+<p class="font-mono-label text-[9px] text-on-surface-variant">EU-North (Stockholm)</p>
+<p class="font-body-sm font-bold">85 gCO2/kWh</p>
+</div>
+</div>
+<!-- Pulse Point 3 (Warning) -->
+<div class="absolute top-[45%] left-[82%] opacity-60">
+<div class="relative flex items-center justify-center">
+<span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+</div>
+<div class="absolute top-6 -left-12 w-40 glass-panel p-2 rounded-lg border-outline-variant/50">
+<p class="font-mono-label text-[9px] text-on-surface-variant">AP-South (Mumbai)</p>
+<p class="font-body-sm font-bold">680 gCO2/kWh</p>
+</div>
+</div>
+<!-- Map Legend -->
+<div class="absolute bottom-4 left-4 flex gap-4 glass-panel p-3 rounded-lg border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="status-dot bg-secondary"></span>
+<span class="font-mono-label text-[9px]">Low Intensity</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="status-dot bg-primary"></span>
+<span class="font-mono-label text-[9px]">Medium Intensity</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="status-dot bg-tertiary"></span>
+<span class="font-mono-label text-[9px]">Critical/Coal-heavy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Optimization Side Column -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel rounded-xl flex-1 flex flex-col">
+<div class="p-widget-padding border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-headline-sm">Smart Suggestions</h3>
+<span class="material-symbols-outlined text-secondary animate-pulse">auto_awesome</span>
+</div>
+<div class="p-4 space-y-4 overflow-y-auto max-h-[400px]">
+<!-- Suggestion 1 -->
+<div class="p-3 bg-surface-container-highest/50 rounded-lg border-l-2 border-secondary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono-label text-secondary">REGIONAL SWAP</span>
+<span class="text-[10px] text-on-surface-variant">Est. -1.2t / mo</span>
+</div>
+<p class="font-body-sm font-bold">Move non-critical dev workloads to US-West (Hydroelectric)</p>
+<button class="mt-2 text-primary font-mono-label flex items-center gap-1 group-hover:gap-2 transition-all">
+                                    Queue Transition <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+<!-- Suggestion 2 -->
+<div class="p-3 bg-surface-container-highest/50 rounded-lg border-l-2 border-tertiary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono-label text-tertiary">RESOURCE PURGE</span>
+<span class="text-[10px] text-on-surface-variant">Est. -3.4t / mo</span>
+</div>
+<p class="font-body-sm font-bold">Terminate 4 idle GPU instances (g4dn.xlarge) in US-East-1</p>
+<button class="mt-2 text-tertiary font-mono-label flex items-center gap-1">
+                                    Authorize Purge <span class="material-symbols-outlined text-xs">delete_sweep</span>
+</button>
+</div>
+<!-- Suggestion 3 -->
+<div class="p-3 bg-surface-container-highest/50 rounded-lg border-l-2 border-primary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-mono-label text-primary">SCHEDULING</span>
+<span class="text-[10px] text-on-surface-variant">Est. -0.8t / mo</span>
+</div>
+<p class="font-body-sm font-bold">Schedule batch processing to run during low-intensity hours (02:00 - 05:00 UTC)</p>
+<button class="mt-2 text-primary font-mono-label flex items-center gap-1">
+                                    Auto-Schedule <span class="material-symbols-outlined text-xs">calendar_month</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Service Wattage Table -->
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="p-widget-padding border-b border-outline-variant/30 bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-sm">Service Power Consumption Profile</h3>
+<div class="flex items-center gap-4">
+<span class="font-mono-label text-on-surface-variant">Total: 42.8 kW/h</span>
+<div class="flex border border-outline-variant/30 rounded overflow-hidden">
+<button class="px-3 py-1 bg-surface-variant/50 font-mono-label border-r border-outline-variant/30">Current</button>
+<button class="px-3 py-1 hover:bg-surface-variant/50 font-mono-label transition-all">Historical</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-highest/50">
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Service Name</th>
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Resource ID</th>
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Est. Wattage (Avg)</th>
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Intensity Source</th>
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Efficiency</th>
+<th class="px-6 py-3 font-mono-label text-on-surface-variant uppercase">Carbon Impact</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-variant/20 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">database</span>
+<span class="font-body-md font-bold">RDS Aurora (Primary)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono-label text-on-surface-variant">db-prod-main-v2</td>
+<td class="px-6 py-4 font-mono-label">2,450W</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-mono-label">Coal/Gas</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-surface-container-highest rounded-full min-w-[60px]">
+<div class="h-full bg-error w-[30%]"></div>
+</div>
+<span class="font-mono-label">30%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-tertiary font-bold">+12.4 kg / hr</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">memory</span>
+<span class="font-body-md font-bold">EKS Worker Group Alpha</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono-label text-on-surface-variant">asg-7712-prod</td>
+<td class="px-6 py-4 font-mono-label">8,120W</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-mono-label">Nuclear/Wind</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-surface-container-highest rounded-full min-w-[60px]">
+<div class="h-full bg-secondary w-[92%]"></div>
+</div>
+<span class="font-mono-label">92%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-secondary font-bold">+2.1 kg / hr</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container">videocam</span>
+<span class="font-body-md font-bold">Transcoding Cluster (Idle)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono-label text-on-surface-variant">gpu-node-batch-04</td>
+<td class="px-6 py-4 font-mono-label">1,200W</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-outline-variant/30 text-on-surface-variant font-mono-label">Grid Mix</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-surface-container-highest rounded-full min-w-[60px]">
+<div class="h-full bg-error w-[5%]"></div>
+</div>
+<span class="font-mono-label">5%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-on-surface-variant font-bold">+8.9 kg / hr</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/20 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">storage</span>
+<span class="font-body-md font-bold">S3 Storage Tier (Standard)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono-label text-on-surface-variant">bucket-media-archive</td>
+<td class="px-6 py-4 font-mono-label">450W</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-mono-label">Renewable</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-surface-container-highest rounded-full min-w-[60px]">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+<span class="font-mono-label">75%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-secondary font-bold">+0.1 kg / hr</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant/30 bg-surface-container-low/50 flex justify-center">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-all group">
+<span class="font-mono-label">View All 142 Services</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-y-1 transition-transform">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<footer class="mt-auto border-t border-outline-variant/30 py-6 px-gutter bg-surface-container-low/30 text-xs text-on-surface-variant flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+        <p class="font-bold text-on-surface">Cloud Sentinel <span class="font-normal text-on-surface-variant">v1.0.0</span></p>
+        <p class="mt-1">Developed by Akash D. &copy; 2026 All Rights Reserved.</p>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="https://github.com/akash842893" target="_blank" class="hover:text-primary transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/akash-d-5aa984377" target="_blank" class="hover:text-primary transition-colors">LinkedIn</a>
+        <a href="mailto:akashdsaiml@gmail.com" class="hover:text-primary transition-colors">Support</a>
+        <a href="/privacy" class="hover:text-primary transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-primary transition-colors">Terms</a>
+    </div>
+</footer>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed on Sustainability Page based on rule, but added for visual completeness of a high-end dashboard -->
+<div class="fixed bottom-gutter right-gutter group z-50">
+<button class="h-14 w-14 rounded-full carbon-gradient text-on-secondary shadow-lg shadow-secondary/20 flex items-center justify-center hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-[28px]">eco</span>
+</button>
+<div class="absolute bottom-full right-0 mb-4 flex flex-col items-end gap-2 opacity-0 group-hover:opacity-100 transition-all scale-95 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto">
+<div class="bg-surface-container-highest border border-outline-variant px-4 py-2 rounded-lg shadow-xl whitespace-nowrap">
+<span class="font-body-sm font-bold">Auto-Optimize All Regions</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant px-4 py-2 rounded-lg shadow-xl whitespace-nowrap">
+<span class="font-body-sm font-bold">Request Green Audit</span>
+</div>
+</div>
+</div>
+<!-- Interaction Script -->
+<script>
+        // Simple hover interaction for table rows to show they are clickable
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.cursor = 'pointer';
+            });
+        });
+
+        // Simulating live data update every 10 seconds
+        setInterval(() => {
+            const co2Val = document.querySelector('.text-display-lg');
+            if (co2Val) {
+                let current = parseFloat(co2Val.innerText.replace(',', ''));
+                current += 0.01;
+                co2Val.innerText = current.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            }
+        }, 10000);
+    </script>
+
+    <script>
+        async function fetchCarbonDetails() {
+            try {
+                // 1. Overview stats
+                const resStats = await fetch('/api/v1/carbon/overview');
+                const stats = await resStats.json();
+                
+                const grade = stats.carbon_score >= 90 ? 'A+' : (stats.carbon_score >= 80 ? 'A' : (stats.carbon_score >= 70 ? 'B' : 'C'));
+                document.getElementById('carbon-score-grade').textContent = grade;
+                document.getElementById('carbon-score-bar').style.width = `${stats.carbon_score}%`;
+                document.getElementById('carbon-score').textContent = `${stats.carbon_score}%`;
+                document.getElementById('carbon-score-improvement').textContent = `${stats.co2_saved_trend_pct}% Improvement`;
+                document.getElementById('co2-saved-trees').textContent = Math.round(stats.total_co2_saved_tons * 16.5).toLocaleString();
+                
+                document.getElementById('co2-saved').innerHTML = `${stats.total_co2_saved_tons} <span class="text-body-sm font-normal text-on-surface-variant">Tons</span>`;
+                document.getElementById('grid-intensity').innerHTML = `${stats.grid_intensity_g_kwh} <span class="text-body-sm font-normal text-on-surface-variant">g/kWh</span>`;
+
+                // 2. Services profile table
+                const resServices = await fetch('/api/v1/carbon/services');
+                const services = await resServices.json();
+                const tbody = document.getElementById('carbon-services-tbody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = "";
+                
+                services.forEach(s => {
+                    let efficiencyClass = "";
+                    if (s.efficiency.includes("High") || s.efficiency.includes("V.High")) {
+                        efficiencyClass = "text-secondary bg-secondary-container/20";
+                    } else if (s.efficiency.includes("Med")) {
+                        efficiencyClass = "text-primary bg-primary-container/20";
+                    } else {
+                        efficiencyClass = "text-error bg-error-container/20";
+                    }
+                    
+                    let impactClass = s.impact === "High" ? "text-error" : (s.impact === "Medium" ? "text-tertiary" : "text-secondary");
+                    
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-surface-variant/20 transition-colors";
+                    row.innerHTML = `
+                        <td class="px-6 py-4 font-semibold text-on-surface">${s.service_name}</td>
+                        <td class="px-6 py-4 font-mono-label text-on-surface-variant">${s.resource_id}</td>
+                        <td class="px-6 py-4 font-mono-label">${s.wattage}</td>
+                        <td class="px-6 py-4 font-mono-label text-on-surface-variant">${s.source}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2.5 py-1 rounded text-body-sm font-semibold uppercase ${efficiencyClass}">${s.efficiency}</span>
+                        </td>
+                        <td class="px-6 py-4 font-mono-label ${impactClass} font-bold">${s.impact_g_h}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                console.error("Failed to load carbon details:", err);
+            }
+        }
+        
+        async function triggerCarbonAction(actionName) {
+            try {
+                const res = await fetch('/carbon-aware', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action_name: actionName })
+                });
+                const data = await res.json();
+                alert(`Carbon-aware optimization active: ${actionName}. Compute parameters adjusted to green grid limits.`);
+                fetchCarbonDetails();
+            } catch (err) {
+                alert("Action execution failed: " + err);
+            }
+        }
+
+        fetchCarbonDetails();
+        setInterval(fetchCarbonDetails, 5000);
+    </script>
+    
+</body></html>
